@@ -1,0 +1,20 @@
+{
+  "name": "skycap-odyssey",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SkyCap Odyssey - Jogo móvel de plataformas suave para crianças",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "vite": "^5.4.10"
+  }
+}

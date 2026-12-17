@@ -1,0 +1,8 @@
+{
+  "appId": "com.odysseykids.skycap",
+  "appName": "SkyCap Odyssey",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": true
+  }
+}

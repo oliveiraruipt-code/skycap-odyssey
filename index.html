@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#38bdf8" />
+    <title>SkyCap Odyssey v0.1</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="game-root">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Top HUD -->
+      <div id="hud" class="hidden">
+        <div class="hud-left">
+          <div class="pill moon-pill" title="Luas Mágicas">
+            <span class="icon">🌙</span>
+            <span id="moon-count">0 / 5</span>
+          </div>
+          <div class="pill coin-pill" title="Moedas Douradas">
+            <span class="icon">🪙</span>
+            <span id="coin-count">0</span>
+          </div>
+        </div>
+        <div class="hud-right">
+          <button id="btn-sound" class="icon-btn" aria-label="Som">🔊</button>
+          <button id="btn-restart" class="icon-btn" aria-label="Reiniciar">🔄</button>
+        </div>
+      </div>
+
+      <!-- Mobile Touch Controls -->
+      <div id="touch-controls" class="hidden">
+        <div class="dpad">
+          <button id="btn-left" class="touch-btn dir-btn" aria-label="Esquerda">◀</button>
+          <button id="btn-right" class="touch-btn dir-btn" aria-label="Direita">▶</button>
+        </div>
+        <div class="action-pad">
+          <button id="btn-cap" class="touch-btn action-btn cap-btn" aria-label="Lançar Chapéu">
+            <span class="btn-emoji">🎩</span>
+            <span class="btn-label">CHAPÉU</span>
+          </button>
+          <button id="btn-jump" class="touch-btn action-btn jump-btn" aria-label="Saltar">
+            <span class="btn-emoji">⬆️</span>
+            <span class="btn-label">SALTAR</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title Overlay -->
+      <div id="title-overlay" class="overlay">
+        <div class="card title-card">
+          <div class="badge">VERSÃO 0.1 • MUNDO DAS NUVENS</div>
+          <h1>SkyCap Odyssey</h1>
+          <p class="subtitle">
+            Explora ilhas flutuantes, lança o teu <strong>Chapéu Mágico</strong> para saltar mais alto
+            e encontra as <strong>5 Luas Douradas</strong>!
+          </p>
+          <div class="tips">
+            <span>◀ ▶ Mover</span>
+            <span>⬆️ Saltar</span>
+            <span>🎩 Lançar &amp; Saltar no Chapéu</span>
+          </div>
+          <button id="btn-play" class="primary-btn">JOGAR AGORA!</button>
+        </div>
+      </div>
+
+      <!-- Victory Overlay -->
+      <div id="win-overlay" class="overlay hidden">
+        <div class="card win-card">
+          <div class="trophy">🏆🌙✨</div>
+          <h2>Odisséia Completa!</h2>
+          <p id="win-summary">Apanhaste todas as Luas da Ilha das Nuvens Douradas!</p>
+          <button id="btn-play-again" class="primary-btn">JOGAR OUTRA VEZ</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
