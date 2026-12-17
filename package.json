@@ -1,8 +1,8 @@
 {
   "name": "skycap-odyssey",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "SkyCap Odyssey - Jogo móvel de plataformas suave para crianças",
+  "description": "SkyCap Odyssey v0.2 - 5 mundos, 4 dificuldades, loja de chapéus e Boss final",
   "type": "module",
   "scripts": {
     "dev": "vite",

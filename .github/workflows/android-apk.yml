@@ -46,6 +46,6 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SkyCap-Odyssey-v0.1-apk
+          name: SkyCap-Odyssey-v0.2-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error

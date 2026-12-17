@@ -1,4 +1,4 @@
-// Procedural Web Audio API synthesizer for SkyCap Odyssey
+// Procedural Web Audio API synthesizer for SkyCap Odyssey v0.2
 
 class SoundEngine {
   constructor() {
@@ -6,7 +6,6 @@ class SoundEngine {
     this.muted = false;
     this.musicTimer = null;
     this.noteIndex = 0;
-    // Cheerful C-major pentatonic / Odyssey-inspired adventure loop
     this.melody = [
       523.25, 659.25, 783.99, 659.25,
       880.0, 783.99, 659.25, 587.33,
@@ -63,10 +62,9 @@ class SoundEngine {
     this.musicTimer = setInterval(() => {
       if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
       const freq = this.melody[this.noteIndex % this.melody.length];
-      this.playTone(freq, 0.24, 'triangle', 0.045);
-      // Soft bass pulse every 2 beats
+      this.playTone(freq, 0.24, 'triangle', 0.04);
       if (this.noteIndex % 2 === 0) {
-        this.playTone(freq * 0.25, 0.3, 'sine', 0.04);
+        this.playTone(freq * 0.25, 0.3, 'sine', 0.035);
       }
       this.noteIndex++;
     }, 260);
@@ -113,6 +111,24 @@ class SoundEngine {
     this.playTone(480, 0.12, 'sine', 0.1, 680, 0.04);
   }
 
+  playSwitch() {
+    this.init();
+    this.playTone(620, 0.1, 'square', 0.08, 930);
+    this.playTone(930, 0.14, 'triangle', 0.12, 1240, 0.08);
+  }
+
+  playCapture() {
+    this.init();
+    this.playTone(380, 0.12, 'sine', 0.14, 760);
+    this.playTone(760, 0.18, 'triangle', 0.14, 1140, 0.07);
+  }
+
+  playBossHit() {
+    this.init();
+    this.playTone(180, 0.22, 'sawtooth', 0.12, 90);
+    this.playTone(520, 0.16, 'triangle', 0.14, 880, 0.05);
+  }
+
   playCheckpoint() {
     this.init();
     this.playTone(523.25, 0.12, 'triangle', 0.14);
@@ -131,6 +147,13 @@ class SoundEngine {
   playHurt() {
     this.init();
     this.playTone(260, 0.24, 'sawtooth', 0.08, 120);
+  }
+
+  playGameOver() {
+    this.init();
+    [392, 349.23, 311.13, 261.63].forEach((n, i) => {
+      this.playTone(n, 0.22, 'triangle', 0.12, null, i * 0.12);
+    });
   }
 
   playWin() {
